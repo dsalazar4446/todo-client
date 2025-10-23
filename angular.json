@@ -51,7 +51,7 @@
               "outputHashing": "all",
               "fileReplacements": [
                 {
-                  "replace": "src/environments/ennvironment.development.ts",
+                  "replace": "src/environments/ennvironment.ts",
                   "with": "src/environments/environment.prod.ts"
                 }
               ]
