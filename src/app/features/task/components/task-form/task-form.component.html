@@ -1,0 +1,82 @@
+@if (isMobile) {
+<div class="mobile-header">
+  <button mat-icon-button (click)="cancel()">
+    <mat-icon>arrow_back</mat-icon>
+  </button>
+  <span>{{ isEdit ? "Editar tarea" : "Nueva tarea" }}</span>
+</div>
+} @else {
+<div class="header">
+  <h2 mat-dialog-title>{{ isEdit ? "Editar tarea" : "Nueva tarea" }}</h2>
+</div>
+
+}
+<mat-dialog-content class="form-container">
+  <form [formGroup]="form" (ngSubmit)="onSubmit()">
+    <mat-form-field appearance="outline" class="full">
+      <mat-label>Título</mat-label>
+      <input
+        matInput
+        formControlName="title"
+        placeholder="Ej. Implementar login"
+      />
+      <mat-error *ngIf="f['title'].hasError('required')"
+        >El título es obligatorio</mat-error
+      >
+      <mat-error *ngIf="f['title'].hasError('minlength')"
+        >Debe tener al menos 3 caracteres</mat-error
+      >
+      <mat-error *ngIf="f['title'].hasError('maxlength')"
+        >Máximo 100 caracteres</mat-error
+      >
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full">
+      <mat-label>Descripción</mat-label>
+      <textarea
+        matInput
+        rows="3"
+        placeholder="Detalles adicionales"
+        formControlName="description"
+      ></textarea>
+      <mat-error *ngIf="f['description'].hasError('maxlength')">
+        Máximo 300 caracteres
+      </mat-error>
+    </mat-form-field>
+
+    <!-- <mat-checkbox formControlName="completed">Completada</mat-checkbox> -->
+
+    <!-- <div class="attachments">
+        <label class="file-input">
+          <input type="file" multiple (change)="onFileSelect($event)" />
+          <mat-icon>attach_file</mat-icon>
+          <span>Agregar archivos</span>
+        </label>
+
+        <div class="previews" *ngIf="previews().length">
+          <div *ngFor="let p of previews(); let i = index" class="preview">
+            <mat-icon>insert_drive_file</mat-icon>
+            <span>{{ p.name }}</span>
+            <button mat-icon-button color="warn" (click)="removeFile(i)">
+              <mat-icon>close</mat-icon>
+            </button>
+          </div>
+        </div>
+      </div> -->
+  </form>
+
+  <p class="error" *ngIf="form.invalid && form.touched">
+    Revisa los campos obligatorios
+  </p>
+  <div class="actions">
+    <button mat-button (click)="cancel()">Cancelar</button>
+    <button
+      mat-flat-button
+      color="primary"
+      [disabled]="submitting()"
+      (click)="onSubmit()"
+    >
+      {{ isEdit ? "Guardar cambios" : "Crear tarea" }}
+    </button>
+  </div>
+</mat-dialog-content>

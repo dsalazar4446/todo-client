@@ -1,0 +1,29 @@
+<div class="task-card" [class.completed]="task.completed">
+  <mat-checkbox [checked]="task.completed" (change)="onToggle()">
+  </mat-checkbox>
+
+  <div class="info">
+    <div class="header">
+      <h3>{{ task.title }}</h3>
+      <small>{{ task.createdAt | date: 'mediumDate' }}</small>
+    </div>
+    <p class="description" *ngIf="task.description">{{ task.description }}</p>
+
+    <div class="attachments" *ngIf="task.attachments?.length">
+      <div *ngFor="let a of task.attachments" class="attachment">
+        <mat-icon>attach_file</mat-icon>
+        <a [href]="a.url" target="_blank">{{ a.name }}</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="actions">
+    <button  mat-icon-button color="primary" (click)="onEdit()">
+      <mat-icon>edit</mat-icon>
+    </button>
+
+    <button  mat-icon-button color="warn" (click)="onDelete()">
+      <mat-icon>delete</mat-icon>
+    </button>
+  </div>
+</div>

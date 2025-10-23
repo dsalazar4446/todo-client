@@ -1,0 +1,80 @@
+<section class="list-container">
+  <div class="header">
+    <div class="title">
+      <h2>Mis tareas</h2>
+      @if (!isMobile) {
+      <button mat-flat-button color="primary" (click)="addTask()">
+        <mat-icon>add</mat-icon> Nueva tarea
+      </button>
+      }
+    </div>
+    <div class="filters">
+
+      <mat-form-field appearance="outline" floatLabel="always"class="search-field">
+        <mat-label>Buscar</mat-label>
+        <input
+          matInput
+          type="text"
+          name="search"
+          id="search"
+          [formControl]="searchControl"
+          placeholder="Buscar por título o descripción"
+        />
+        <button
+          *ngIf="searchControl.value"
+          matSuffix
+          mat-icon-button
+          aria-label="Limpiar búsqueda"
+          (click)="searchControl.setValue('')">
+          <mat-icon>close</mat-icon>
+        </button>
+        <mat-icon matPrefix>search</mat-icon>
+        <mat-hint>Busca por nombre o descripcion</mat-hint>
+      </mat-form-field>
+      <mat-button-toggle-group
+        class="filter-toggle"
+        name="filter"
+        id="filter"
+        (change)="applyFilter($event)"
+        aria-label="Filtro de tareas"
+      >
+        <mat-button-toggle value="all">Todas</mat-button-toggle>
+        <mat-button-toggle value="completed">Completadas</mat-button-toggle>
+        <mat-button-toggle value="pending">Pendientes</mat-button-toggle>
+      </mat-button-toggle-group>
+    </div>
+  </div>
+
+  @if(loading()){
+  <div class="loading">
+    <mat-progress-bar mode="indeterminate"></mat-progress-bar>
+  </div>
+  } @if(!loading() && tasks().length === 0){
+  <div class="empty">No hay tareas registradas</div>
+  }
+
+  <div class="list">
+    @for(task of tasks(); track task.id){
+    <app-task-item
+      [task]="task"
+      (edit)="editTask(task)"
+      (remove)="deleteTask(task)"
+      (toggle)="toggleCompleted(task)"
+    >
+    </app-task-item>
+
+    }
+  </div>
+  @if (isMobile) {
+  <button
+    class="fab"
+    color="primary"
+    mat-fab
+    aria-label="add item"
+    (click)="addTask()"
+  >
+    <mat-icon>add</mat-icon>
+  </button>
+
+  }
+</section>

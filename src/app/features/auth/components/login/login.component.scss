@@ -1,0 +1,55 @@
+.login-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 100%;
+  padding:0 5px;
+  background: linear-gradient(135deg, #F4F4F6, #ffffff);
+  gap: 2rem;
+}
+
+.login-header {
+  text-align: center;
+}
+
+.login-header .logo {
+  width: 144px;
+  height: 144px;
+  margin: 0;
+}
+
+.login-header h1 {
+  font-size: 1.75rem;
+  font-weight: 600;
+  color: #2C3E50;
+  margin: 0;
+}
+
+.login-header p {
+  color: #555;
+  font-size: 0.95rem;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  width: 100%;
+  max-width: 360px;
+}
+
+button[type='submit'] {
+  font-weight: 500;
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  padding: 0.75rem;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+mat-form-field {
+  width: 100%;
+}

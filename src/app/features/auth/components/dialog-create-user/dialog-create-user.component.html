@@ -1,0 +1,11 @@
+  <section class="dialog-container">
+    <h2 mat-dialog-title>Usuario no encontrado</h2>
+        <mat-dialog-content>
+          <p>{{ message.p1 }} <strong>{{ data.email() }}</strong>.</p>
+          <p>{{ message.p2 }}</p>
+        </mat-dialog-content>
+        <mat-dialog-actions align="center">
+          <button mat-button (click)="close()">{{ buttonClose }}</button>
+          <button mat-flat-button color="primary" (click)="register()">{{ buttonRegister }}</button>
+        </mat-dialog-actions>
+  </section>

@@ -1,0 +1,35 @@
+<section class="login-container">
+  <div class="login-header">
+    <img  src="../../../../../assets/images/pwa-icons/icon-192x192.png" alt="App Logo" class="logo" />
+    <h1>¡Bienvenido de nuevo!</h1>
+    <p>Inicia sesión con tu correo electrónico</p>
+  </div>
+
+  <form (ngSubmit)="onSubmit()">
+    <mat-form-field appearance="outline" floatLabel="always">
+      <mat-label>Correo electrónico</mat-label>
+      <input 
+        matInput 
+        aria-label="Email" 
+        aria-readonly="true"
+        required
+        type="email"
+        placeholder="tucorreo@ejemplo.com"
+        [(ngModel)]="email"
+        name="email"
+        id="email"
+        (ngModelChange)="onEmailChange($event)"
+        autocomplete="email">
+
+    </mat-form-field>
+    @if (errorMsg() ) {
+      <mat-error >{{ errorMsg() }}</mat-error>
+    }
+
+
+    <button mat-flat-button color="accent" type="submit" [disabled]="!isValid()">
+      <mat-icon>arrow_forward</mat-icon>
+      Continuar
+    </button>
+  </form>
+</section>
